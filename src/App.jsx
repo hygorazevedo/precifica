@@ -472,13 +472,27 @@ function Dashboard({ userName, data, setData, onImportFile, onExport, onChangePr
               <div className="stat-top"><span className="stat-icon stat-icon-purple"><Icon name="box" size={19} /></span><span className="stat-caption">CATÁLOGO</span></div>
               <strong className="stat-value">{data.products.length}</strong>
               <span className="stat-description">produtos cadastrados</span>
-              <span className="stat-corner"><Icon name="arrow" size={16} /></span>
+              <button
+                aria-label="Filtrar todos os produtos"
+                className="stat-corner stat-corner-button"
+                onClick={() => setFilter('todos')}
+                type="button"
+              >
+                <Icon name="arrow" size={16} />
+              </button>
             </article>
             <article className="stat-card">
               <div className="stat-top"><span className="stat-icon stat-icon-green"><Icon name="check" size={19} /></span><span className="stat-caption">EM VENDA</span></div>
               <strong className="stat-value">{activeCount}</strong>
               <span className="stat-description"><span className="positive-text">{data.products.length ? Math.round((activeCount / data.products.length) * 100) : 0}%</span> do catálogo ativo</span>
-              <span className="stat-corner"><Icon name="arrow" size={16} /></span>
+              <button
+                aria-label="Filtrar produtos ativos"
+                className="stat-corner stat-corner-button"
+                onClick={() => setFilter('ativos')}
+                type="button"
+              >
+                <Icon name="arrow" size={16} />
+              </button>
             </article>
             <article className="stat-card">
               <div className="stat-top"><span className="stat-icon stat-icon-amber"><Icon name="chart" size={19} /></span><span className="stat-caption">CUSTO MÉDIO</span></div>
@@ -490,7 +504,14 @@ function Dashboard({ userName, data, setData, onImportFile, onExport, onChangePr
               <div className="stat-top"><span className="stat-icon stat-icon-gray"><Icon name="file" size={19} /></span><span className="stat-caption">FORA DE VENDA</span></div>
               <strong className="stat-value">{inactiveCount}</strong>
               <span className="stat-description">produtos inativos</span>
-              <span className="stat-corner"><Icon name="arrow" size={16} /></span>
+              <button
+                aria-label="Filtrar produtos inativos"
+                className="stat-corner stat-corner-button"
+                onClick={() => setFilter('inativos')}
+                type="button"
+              >
+                <Icon name="arrow" size={16} />
+              </button>
             </article>
           </section>
 
@@ -569,8 +590,8 @@ function Dashboard({ userName, data, setData, onImportFile, onExport, onChangePr
                   <tr className="subhead-row">
                     <th />
                     <th />
-                    <th>10% margem</th><th>30% margem</th><th>50% margem</th>
-                    <th>10% margem</th><th>30% margem</th><th>50% margem</th>
+                    <th className="margin-10">10% margem</th><th className="margin-30">30% margem</th><th className="margin-50">50% margem</th>
+                    <th className="margin-10">10% margem</th><th className="margin-30">30% margem</th><th className="margin-50">50% margem</th>
                     <th />
                   </tr>
                 </thead>
@@ -588,10 +609,10 @@ function Dashboard({ userName, data, setData, onImportFile, onExport, onChangePr
                         </td>
                         <td className="cost-cell">{formatCurrency(product.cost)}</td>
                         {prices.shopee.map((price, index) => (
-                          <td className="price-cell" key={`shopee-${index}`}>{formatCurrency(price)}</td>
+                          <td className={`price-cell margin-${[10, 30, 50][index]}`} key={`shopee-${index}`}>{formatCurrency(price)}</td>
                         ))}
                         {prices.tiktok.map((price, index) => (
-                          <td className="price-cell" key={`tiktok-${index}`}>{formatCurrency(price)}</td>
+                          <td className={`price-cell margin-${[10, 30, 50][index]}`} key={`tiktok-${index}`}>{formatCurrency(price)}</td>
                         ))}
                         <td className="row-actions">
                           <button

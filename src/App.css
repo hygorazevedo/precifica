@@ -501,6 +501,19 @@
   color: #c2c5ce;
 }
 
+.stat-corner-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.stat-corner-button:focus-visible {
+  border-radius: 3px;
+  outline: 2px solid #7152da;
+  outline-offset: 3px;
+}
+
 .stat-card-muted {
   background: #fcfcfd;
 }
@@ -907,6 +920,21 @@
   color: #585c68 !important;
   font-variant-numeric: tabular-nums;
   text-align: center;
+}
+
+.product-table .margin-10 {
+  color: #a84747 !important;
+  background-color: #fff1f0;
+}
+
+.product-table .margin-30 {
+  color: #ad641f !important;
+  background-color: #fff5e9;
+}
+
+.product-table .margin-50 {
+  color: #2f8059 !important;
+  background-color: #edf7f0;
 }
 
 .row-actions {
