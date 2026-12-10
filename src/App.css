@@ -822,8 +822,16 @@
   color: #b97638 !important;
 }
 
+.product-table thead tr:first-child th.shopee-head {
+  background-color: #fff1df;
+}
+
 .tiktok-head {
   color: #555b69 !important;
+}
+
+.product-table thead tr:first-child th.tiktok-head {
+  background-color: #f0f2f5;
 }
 
 .product-table .subhead-row th {
